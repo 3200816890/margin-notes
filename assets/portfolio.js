@@ -41,6 +41,18 @@
       paint();
     });
   }
+  const demo = document.querySelector('#patch-preview');
+  if (demo) {
+    const link = document.querySelector('[data-open-demo]');
+    link.addEventListener('click', event => {
+      if (!demo.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      demo.showModal();
+      demo.querySelector('.patch-photo').focus();
+    });
+    demo.querySelector('[data-close-demo]').addEventListener('click', () => demo.close());
+    demo.addEventListener('close', () => link.focus());
+  }
   const library=document.querySelector('[data-library]');
   if (!library) return;
   const category=library.querySelector('[data-by-category]');

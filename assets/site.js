@@ -80,6 +80,7 @@
   });
   input.addEventListener('input',renderResults);
   document.addEventListener('keydown',event=>{
+    if (document.querySelector('dialog[open]:not(#search-dialog)')) return;
     const typing = event.target.matches?.('input, textarea, select, [contenteditable="true"]');
     if ((event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey)) || (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey)) {
       event.preventDefault();

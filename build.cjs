@@ -54,22 +54,22 @@ function navLink(key, text, file, active, base) {
 function layout({ title, description, page, main, base = '', post = null, editor = false }) {
   const home = page === 'home';
   const active = page === 'article' ? (post.kind === 'note' ? 'notes' : 'blog') : page === 'about' ? 'home' : page;
-  const pageTitle = home ? `${profile.name} · ${profile.siteName}` : `${title} · ${profile.siteName}`;
+  const pageTitle = home ? profile.siteName : `${title} · ${profile.siteName}`;
   return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f7f2"><meta name="description" content="${e(description)}"><meta name="author" content="${e(profile.name)}"><title>${e(pageTitle)}</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f7f2"><meta name="description" content="${e(description)}"><title>${e(pageTitle)}</title>
 <link rel="alternate" type="application/rss+xml" title="${e(profile.siteName)} RSS" href="${base}feed.xml"><link rel="icon" href="${base}assets/favicon.png" type="image/png"><link rel="stylesheet" href="${base}assets/site.css"><link rel="stylesheet" href="${base}assets/portfolio.css">
 <script src="${base}assets/catalog.js" defer></script><script src="${base}assets/projects-index.js" defer></script><script src="${base}assets/site.js" defer></script><script src="${base}assets/portfolio.js" defer></script>${editor ? `<script src="${base}assets/markdown.js" defer></script><script src="${base}assets/editor.js" defer></script>` : ''}</head>
 <body data-base="${base}" data-page="${page}"${post ? ` data-slug="${post.slug}"` : ''}><a class="skip" href="#main">跳到正文</a>
-<header class="mast"><div class="wrap mast-inner"><a class="brand" href="${base}index.html" aria-label="${e(profile.siteName)}首页"><img class="brand-icon" src="${base}assets/favicon.png" width="37" height="37" alt=""><span>${e(profile.siteName)}<small>PIXELS &amp; WORDS</small></span></a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="${base}index.html" aria-label="${e(profile.siteName)}首页"><img class="brand-icon" src="${base}assets/favicon.png" width="37" height="37" alt=""><span>${e(profile.siteName)}</span></a>
 <nav class="top-nav" aria-label="主导航">${[['home','首页','index.html'],['blog','博客文章','blog.html'],['projects','项目作品','projects.html'],['notes','学习笔记','notes.html'],['resume','简历','resume.html']].map(([key,label,file])=>navLink(key,label,file,active,base)).join('')}</nav>
 <div class="mast-tools"><button class="search-btn" type="button" data-open-search aria-label="站内搜索"><i class="glass" aria-hidden="true"></i><span>搜索</span><kbd>Ctrl K</kbd></button>${navLink('write','写作台','write.html',active,base)}</div></div></header>
 <main id="main" class="wrap" tabindex="-1">${main}</main>
-<footer><div class="wrap footer-inner"><span class="foot-name">${e(profile.name)} <i>/</i> ${e(profile.siteName)}</span><div><a href="${base}about.html">关于我</a><a href="${base}archive.html">归档</a><a href="${base}saved.html">我的收藏</a><a href="${base}feed.xml">RSS 订阅</a><a href="${repository}">GitHub 源码</a></div></div></footer>
+<footer><div class="wrap footer-inner"><span class="foot-name">${e(profile.siteName)}</span><div><a href="${base}about.html">关于我</a><a href="${base}archive.html">归档</a><a href="${base}saved.html">我的收藏</a><a href="${base}feed.xml">RSS 订阅</a><a href="${repository}">GitHub 源码</a></div></div></footer>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">站内搜索</h2><button class="icon-btn" type="button" data-close-search aria-label="关闭搜索">×</button></div><label class="search-field"><span class="glass" aria-hidden="true"></span><input type="search" id="search-input" placeholder="搜索标题、标签、正文或作品" aria-label="站内搜索关键词" autocomplete="off"></label><p id="search-count" class="muted" aria-live="polite"></p><div id="search-results" class="search-results"></div></dialog>
 </body></html>`;
 }
 function homePage() {
-  return layout({page:'home',description:profile.intro,main:portfolio.front({notes,articles,card:postCard})});
+  return layout({page:'home',description:profile.intro,main:portfolio.front({posts})});
 }
 function listRow(p, base = '') {
   return `<li><a class="archive-row" href="${postPath(p,base)}"><time datetime="${p.date}">${p.date.slice(5).replace('-', '.')}</time><span>${e(p.title)}</span><small>${e(p.category)}</small></a></li>`;
@@ -88,12 +88,12 @@ function savedPage() {
   return layout({ page: 'saved', title: '我的收藏', description: '在本机找到收藏过的文章。', main: `<div class="page-lead"><p class="eyebrow"><i></i>稍后阅读</p><h1>我的收藏</h1><p>在文章页点「收藏文章」，以后可以在这个浏览器里接着读。</p></div><div id="saved-list" class="saved-list"><noscript>请启用 JavaScript 以读取本机收藏。</noscript></div>` });
 }
 function aboutPage() {
-  return layout({page:'about',title:'关于 '+profile.name,description:profile.intro,main:portfolio.about()});
+  return layout({page:'about',title:'关于本站',description:profile.intro,main:portfolio.about()});
 }
 function articlePage(p) {
   const related = posts.filter(x => x.slug !== p.slug).sort((a,b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0,2);
   const toc = p.headings.length ? `<nav class="toc" aria-label="文章目录"><h2>本文目录</h2>${p.headings.map(h => `<a href="#${h.id}">${e(h.title)}</a>`).join('')}</nav>` : '';
-  return layout({ page:'article', post:p, base:'../', title:p.title, description:p.summary, main:`<div class="article-top"><a class="text-link" href="../${p.kind === 'note' ? 'notes.html' : 'blog.html'}">${p.kind === 'note' ? '学习笔记' : '博客文章'}</a><span aria-hidden="true"> / </span><span>${e(p.category)}</span></div><article class="reading"><header class="article-head"><div class="meta"><span>${e(p.category)}</span><span class="metadot">·</span><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span class="metadot">·</span><span>约 ${p.minutes} 分钟</span></div><h1>${e(p.title)}</h1><p class="standfirst">${e(p.summary)}</p><div class="tag-links">${portfolio.tagLinks(p,'../')}</div><div class="byline"><span><i class="by-dot" aria-hidden="true"></i>${e(profile.name)}</span><button class="secondary" data-bookmark type="button" aria-pressed="false">收藏文章</button></div><p class="sr" data-save-status role="status"></p></header><div class="reading-grid"><div class="prose">${p.slug === typeSpecimenSlug ? lab() : p.slug === 'vit-patches' ? portfolio.patchLab('../') : ''}${p.html}</div>${toc}</div></article>${related.length ? `<section class="related"><h2>接着读</h2><ul class="archive-list">${related.map(x => listRow(x,'../')).join('')}</ul></section>` : ''}` });
+  return layout({ page:'article', post:p, base:'../', title:p.title, description:p.summary, main:`<div class="article-top"><a class="text-link" href="../${p.kind === 'note' ? 'notes.html' : 'blog.html'}">${p.kind === 'note' ? '学习笔记' : '博客文章'}</a><span aria-hidden="true"> / </span><span>${e(p.category)}</span></div><article class="reading"><header class="article-head"><div class="meta"><span>${e(p.category)}</span><span class="metadot">·</span><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span class="metadot">·</span><span>约 ${p.minutes} 分钟</span></div><h1>${e(p.title)}</h1><p class="standfirst">${e(p.summary)}</p><div class="tag-links">${portfolio.tagLinks(p,'../')}</div><div class="byline"><button class="secondary" data-bookmark type="button" aria-pressed="false">收藏文章</button></div><p class="sr" data-save-status role="status"></p></header><div class="reading-grid"><div class="prose">${p.slug === typeSpecimenSlug ? lab() : p.slug === 'vit-patches' ? portfolio.patchLab('../') : ''}${p.html}</div>${toc}</div></article>${related.length ? `<section class="related"><h2>接着读</h2><ul class="archive-list">${related.map(x => listRow(x,'../')).join('')}</ul></section>` : ''}` });
 }
 function writerPage() {
   return layout({ page:'write', editor:true, title:'写作台', description:'在浏览器中撰写 Markdown、预览排版并保存草稿。', main:`<div class="page-lead writer-lead"><p class="eyebrow"><i></i>本机草稿</p><h1>写作台</h1><p>在左边写，在右边读。草稿自动保存在当前浏览器，也可以导出成 Markdown 文件。</p></div>
@@ -116,7 +116,7 @@ write('assets/projects-index.js', `window.NotebookProjects = ${JSON.stringify(pr
 write('blog.html',layout({page:'blog',title:'博客文章',description:'按分类和标签阅读文章。',main:portfolio.library(articles,false,postCard)}));
 write('notes.html',layout({page:'notes',title:'学习笔记',description:'论文阅读、技术总结与踩坑记录。',main:portfolio.library(notes,true,postCard)}));
 write('projects.html',layout({page:'projects',title:'项目与作品',description:'问题、方法、结果和可访问的项目源码。',main:portfolio.projectsPage()}));
-write('resume.html',layout({page:'resume',title:profile.name+' 的一页简历',description:'课程项目、技术实践和学习方向，附可下载的 PDF。',main:portfolio.resume()}));
+write('resume.html',layout({page:'resume',title:'一页简历',description:'课程项目、技术实践和学习方向，附可下载的 PDF。',main:portfolio.resume()}));
 write('index.html',homePage()); write('archive.html',archivePage()); write('saved.html',savedPage());
 write('about.html',aboutPage()); write('write.html',writerPage());
 for (const post of posts) write(`articles/${post.slug}.html`, articlePage(post));
@@ -130,6 +130,6 @@ const items = posts.map(p=>{
   return `<item><title>${e(p.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><description>${e(p.summary)}</description><category>${e(p.category)}</category><pubDate>${new Date(p.date+'T00:00:00Z').toUTCString()}</pubDate></item>`;
 }).join('\n');
 write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${e(profile.siteName)} · ${e(profile.name)}</title><link>${e(channelUrl)}</link><atom:link href="${e(new URL('feed.xml',channelUrl).href)}" rel="self" type="application/rss+xml"/><description>${e(profile.intro)}</description><language>zh-CN</language>${items}</channel></rss>`);
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${e(profile.siteName)}</title><link>${e(channelUrl)}</link><atom:link href="${e(new URL('feed.xml',channelUrl).href)}" rel="self" type="application/rss+xml"/><description>${e(profile.intro)}</description><language>zh-CN</language>${items}</channel></rss>`);
 write('.nojekyll','');
 console.log(`已生成 ${posts.length} 篇文章、归档与全文索引，入口为 dist/index.html。`);

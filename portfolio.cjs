@@ -10,18 +10,31 @@ function contacts() {
   return links.join('');
 }
 function patchLab(base = '') {
-  return `<figure class="patch-lab" data-patch-lab style="--grid:7;--col:3;--row:2">
+  return `<figure class="patch-lab" id="patch-demo" data-patch-lab style="--grid:7;--col:3;--row:2">
     <div class="patch-heading"><strong>图像分块实验</strong><span>224 × 224 px</span></div>
     <div class="patch-work"><button class="patch-photo" type="button" aria-label="选择图块，使用方向键移动"><img src="${base}assets/chelsea-224.png" alt="虎斑猫 Chelsea 的面部特写" width="224" height="224"><span class="patch-mesh"></span><span class="patch-picked"></span></button>
     <div class="patch-detail"><span>局部放大</span><div class="patch-zoom" aria-hidden="true" style="background-position:50% 33.333%"></div><output class="patch-pos">第 3 行 · 第 4 列</output><small>点照片或用方向键选块</small></div></div>
     <figcaption><div class="patch-controls" role="group" aria-label="图块边长"><button type="button" data-size="32" aria-pressed="true">32 px</button><button type="button" data-size="16" aria-pressed="false">16 px</button></div><output class="patch-count" aria-live="polite">7 × 7 = 49 块</output></figcaption></figure>`;
 }
-function front({notes, articles, card}) {
-  const noteItems = notes.slice(0,3).map(n=>`<li><a href="articles/${n.slug}.html"><small>${e(n.category)}</small><strong>${e(n.title)}</strong></a></li>`).join('');
-  const projectItems=data.projects.map(p=>`<li><a class="work-short" href="projects.html#${p.id}"><span class="work-mini ${p.art}" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>${e(p.title)}</strong><small>${e(p.subtitle)}</small></span></a></li>`).join('');
-  return `<section class="profile-hero"><div class="profile-intro"><p class="eyebrow"><i></i>个人主页</p><h1><span>你好，我是</span><em>${e(data.name)}</em><b>.</b></h1><p class="profile-blurb">${e(data.intro)}</p><div class="profile-actions"><a class="primary" href="projects.html">查看我的作品</a><a class="secondary" href="resume.html">一页简历</a></div><div class="contact-links">${contacts()}<a href="about.html">关于我</a></div></div><div class="hero-experiment">${patchLab()}<a class="experiment-link" href="articles/vit-patches.html">为什么是 49 或 196 块？读 ViT 笔记</a></div></section>
-  <div class="home-spread"><section><div class="section-line"><h2>项目与作品</h2><a class="text-link" href="projects.html">作品集</a></div><ul class="home-projects">${projectItems}</ul></section><section><div class="section-line"><h2>学习笔记</h2><a class="text-link" href="notes.html">全部笔记</a></div><ul class="home-notes">${noteItems}</ul></section></div>
-  <section class="journal"><div class="section-line"><h2>博客近文</h2><a class="text-link" href="blog.html">全部文章</a></div><div class="card-grid">${articles.slice(0,3).map(p=>card(p)).join('')}</div></section>`;
+function front({ posts, competition = '' }) {
+  const featured = posts.find(post => post.slug === 'vit-patches') || posts[0];
+  const isPatchStory = featured.slug === 'vit-patches';
+  const articleURL = `articles/${featured.slug}.html`;
+  const title = isPatchStory ? featured.title.replace(/^ViT 读书笔记[：:]\s*/, '') : featured.title;
+  const readingList = posts.filter(post => post.slug !== featured.slug).slice(0, 5).map(post =>
+    `<li><a href="articles/${post.slug}.html"><div class="journal-row-head"><span>${e(post.category)}</span><time datetime="${post.date}">${post.date.replaceAll('-', '.')}</time></div><h3>${e(post.title)}</h3></a></li>`
+  ).join('');
+  const works = data.projects.map(project =>
+    `<li><a class="journal-project" href="projects.html#${e(project.id)}"><span class="work-mini ${e(project.art)}" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>${e(project.title)}</strong><small>${e(project.subtitle)}</small><span class="project-intent">${e(project.problem)}</span></span></a></li>`
+  ).join('');
+  const cover = isPatchStory ? `<figure class="contact-sheet">
+    <div class="contact-images"><img class="contact-photo" src="assets/chelsea-source.png" width="451" height="300" alt="虎斑猫 Chelsea 的面部特写"><div class="contact-crops" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <figcaption><span>原图与局部图块</span><span>Chelsea · scikit-image</span></figcaption></figure>` : '';
+  const demo = isPatchStory ? `<dialog id="patch-preview" aria-labelledby="patch-preview-title"><div class="dialog-head"><h2 id="patch-preview-title">动手试切块</h2><button class="icon-btn" type="button" data-close-demo aria-label="关闭实验">×</button></div>${patchLab()}</dialog>` : '';
+  return `<section class="front-story${cover ? '' : ' text-only'}"><div class="story-intro"><div class="story-meta"><span>本期选读</span><i aria-hidden="true"></i>${e(featured.category)}</div>
+    <h1><a href="${articleURL}">${e(title)}</a></h1><p>${e(featured.summary)}</p><div class="story-actions"><a class="story-read" href="${articleURL}">${featured.kind === 'note' ? '阅读笔记' : '阅读全文'}</a>${isPatchStory ? `<a class="story-try" data-open-demo href="${articleURL}#patch-demo">动手试切块</a>` : ''}</div></div>${cover}</section>
+    ${competition}<div class="front-index"><section><div class="front-section-title"><h2>最近更新</h2><a href="archive.html">文章归档</a></div><ul class="journal-entries">${readingList}</ul></section>
+    <section><div class="front-section-title"><h2>项目与作品</h2><a href="projects.html">作品集</a></div><ul class="journal-projects">${works}</ul><nav class="journal-secondary" aria-label="继续浏览"><a href="notes.html">浏览学习笔记</a><a href="about.html">关于本站</a></nav></section></div>${demo}`;
 }
 function lead(kicker,title,description) {
   return `<header class="page-lead"><p class="eyebrow"><i></i>${e(kicker)}</p><h1>${e(title)}</h1><p>${e(description)}</p></header>`;
@@ -48,7 +61,7 @@ function tagLinks(p, base='') {
   return p.tags.map(t=>`<a href="${base}${file}?tag=${e(encodeURIComponent(t))}">#${e(t)}</a>`).join('');
 }
 function about() {
-  return lead('关于我',`你好，我是${data.name}。`,data.intro)+
+  return lead('关于本站','兴趣与实践',data.intro)+
     `<div class="about-grid"><section class="prose"><h2>我关心的问题</h2><p>在计算机视觉里，一张图怎样变成一串可以运算的表示？在多模态学习里，一句话怎样和一张图片比较？我把读原论文时能讲清楚的一小步写下来，附上出处，方便下次接着读。</p><h2>从作品认识我</h2><p>做课程项目时，我关心它离开特定场景后还能不能用，也希望独自在一台电脑上就能展示核心功能。你可以在作品页亲自验证日程输入怎样改变会议候选。</p><p><a href="projects.html">打开作品集</a>　<a href="notes.html">看学习笔记</a></p></section><aside class="about-card"><h2>公开资料</h2><p>${data.interests.map(e).join(' · ')}</p><div class="contact-links">${contacts()}</div><a class="text-link" href="resume.html">查看简历与 PDF</a></aside></div>`;
 }
 function resume() {

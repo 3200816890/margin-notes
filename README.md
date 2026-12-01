@@ -1,6 +1,6 @@
-# 像素与词 · haer
+# 像素与词
 
-haer 的个人博客与 Web 程序设计课程作品集，整理计算机视觉、多模态学习和 Web 实践。个人简介、项目与一页简历共用一份公开资料。
+个人博客与 Web 程序设计课程作品集，整理计算机视觉、多模态学习和 Web 实践。个人简介、项目与一页简历共用一份公开资料。
 
 [在线主页](https://3200816890.github.io/margin-notes/) · [博客文章](https://3200816890.github.io/margin-notes/blog.html) · [项目作品](https://3200816890.github.io/margin-notes/projects.html) · [学习笔记](https://3200816890.github.io/margin-notes/notes.html) · [一页简历 PDF](https://3200816890.github.io/margin-notes/assets/resume.pdf)
 
@@ -8,7 +8,7 @@ haer 的个人博客与 Web 程序设计课程作品集，整理计算机视觉�
 
 | 入口 | 可以做什么 |
 | --- | --- |
-| 首页 / 关于我 | 认识作者与兴趣，从 GitHub 联系或查看公开作品。在图像分块实验中切换块大小，点击图像或用方向键观察对应局部。 |
+| 首页 / 关于我 | 从本期选读、最近更新和作品进入内容。点「动手试切块」可打开图像实验，切换块大小，再用鼠标或方向键观察局部。 |
 | 博客文章 | 按分类和标签组合筛选。标签链接可直接分享，浏览器后退可以回到上一次筛选。日常观察栏目收录读书与随笔。 |
 | 项目与作品 | 查看「约个时间」和「像素与词」各自的问题、方法与结果，进入真实演示和源码。 |
 | 学习笔记 | 阅读 ViT 和 CLIP 论文笔记、图像轴转换技术总结与照片裁剪记录。笔记附原文或官方文档，资料栏汇总常用来源。 |
@@ -36,7 +36,7 @@ node preview.cjs
 
 ## 课堂展示（约三分钟）
 
-1. 打开首页，介绍署名与兴趣。先请观众猜图块边长减半会发生什么，再把 32 px 切换为 16 px，结果从 7 × 7 的 49 块变为 14 × 14 的 196 块。点击不同位置，对照右侧局部。
+1. 打开首页的「动手试切块」。先请观众猜图块边长减半会发生什么，再把 32 px 切换为 16 px，结果从 7 × 7 的 49 块变为 14 × 14 的 196 块。点击不同位置，对照右侧局部。
 2. 打开「项目作品」，用「约个时间」的三个小段说明真实问题、计算方式和可验证结果。两个按钮分别打开在线作品和源码。
 3. 浏览「学习笔记」，筛选「论文阅读」和「ViT」，点进原文笔记。用 Ctrl+K（Mac 使用 ⌘K）搜索「分钟数」可以找到正文匹配的日程文章。
 4. 进入「简历」下载一页 PDF。需要展示内容维护时，进入写作台添加一条带标签的笔记，刷新后恢复，再导出 .md。
@@ -56,5 +56,5 @@ node preview.cjs
 - `build.cjs` 生成各页面、站内索引与 RSS。`portfolio.cjs` 和 `portfolio.json` 管理个人资料、作品、简历和学习入口。
 - `assets/site.js`、`assets/portfolio.js` 和 `assets/editor.js` 分别处理通用功能、图像实验与筛选、写作台。`assets/markdown.js` 是前后端共享的解析器。
 - `assets/site.css` 和 `assets/portfolio.css` 提供响应式排版与简历打印样式。
-- Chelsea 照片由 Stefan van der Walt 以 CC0 发布，本项目将其中心裁剪并缩放至 224 × 224。[scikit-image 照片说明](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea)
+- Chelsea 照片由 Stefan van der Walt 以 CC0 发布，首页展示原图，交互实验使用中心裁剪并缩放至 224 × 224 的版本。[scikit-image 照片说明](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea)
 - 论文资料来自作者公开的原文。[ViT](https://arxiv.org/abs/2010.11929) · [CLIP](https://proceedings.mlr.press/v139/radford21a.html)
