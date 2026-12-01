@@ -10,7 +10,7 @@ function contacts() {
   return links.join('');
 }
 function patchLab(base = '') {
-  return `<figure class="patch-lab" data-patch-lab style="--photo:url('${base}assets/chelsea-224.png');--grid:7;--col:3;--row:2">
+  return `<figure class="patch-lab" data-patch-lab style="--grid:7;--col:3;--row:2">
     <div class="patch-heading"><strong>图像分块实验</strong><span>224 × 224 px</span></div>
     <div class="patch-work"><button class="patch-photo" type="button" aria-label="选择图块，使用方向键移动"><img src="${base}assets/chelsea-224.png" alt="虎斑猫 Chelsea 的面部特写" width="224" height="224"><span class="patch-mesh"></span><span class="patch-picked"></span></button>
     <div class="patch-detail"><span>局部放大</span><div class="patch-zoom" aria-hidden="true" style="background-position:50% 33.333%"></div><output class="patch-pos">第 3 行 · 第 4 列</output><small>点照片或用方向键选块</small></div></div>

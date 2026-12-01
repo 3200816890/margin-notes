@@ -25,7 +25,7 @@
 .patch-mesh { inset:0; background-image:linear-gradient(to right,#fffaeb80 1px,transparent 1px),linear-gradient(to bottom,#fffaeb80 1px,transparent 1px); background-size:calc(100% / var(--grid)) calc(100% / var(--grid)); }
 .patch-picked { width:calc(100% / var(--grid)); height:calc(100% / var(--grid)); left:calc(var(--col) * 100% / var(--grid)); top:calc(var(--row) * 100% / var(--grid)); border:2px solid #ffe789; box-shadow:0 0 0 1px #493925; }
 .patch-detail { display:flex; flex-direction:column; align-items:flex-start; min-width:0; }.patch-detail > span { color:#fff6d4; font-size:.89rem; font-weight:600; }
-.patch-zoom { width:min(100%,98px); aspect-ratio:1; margin:8px 0 10px; background-image:var(--photo); background-size:calc(var(--grid) * 100%) calc(var(--grid) * 100%); background-repeat:no-repeat; outline:2px solid #ffe789; image-rendering:pixelated; }
+.patch-zoom { width:min(100%,98px); aspect-ratio:1; margin:8px 0 10px; background-image:url("chelsea-224.png"); background-size:calc(var(--grid) * 100%) calc(var(--grid) * 100%); background-repeat:no-repeat; outline:2px solid #ffe789; image-rendering:pixelated; }
 .patch-pos { font-size:.88rem; }.patch-detail small { color:#d8e1ff; font-size:.78rem; margin-top:4px; }
 .patch-lab figcaption { border-top:1px solid #bfc9f146; background:#233681; }
 .patch-controls { display:flex; gap:3px; }.patch-controls button { border-radius:3px; border:1px solid #b9c7ff80; color:#f4f5ff; padding:4px 10px; font:.87rem/1.55 var(--mono); }
