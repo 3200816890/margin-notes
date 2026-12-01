@@ -4,7 +4,7 @@
   const form = document.querySelector('#editor-form');
   const status = document.querySelector('#save-state');
   const preview = document.querySelector('#editor-preview');
-  const fields = Object.fromEntries(['title','category','date','summary','body'].map(k=>[k,document.querySelector('#edit-'+k)]));
+  const fields = Object.fromEntries(['title','category','date','summary','body','kind','tags'].map(k=>[k,document.querySelector('#edit-'+k)]));
   const key = 'margin-notes:draft:v1';
   const today = new Date();
   const date = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
@@ -22,7 +22,7 @@
     const p = readForm();
     const meta = document.createElement('p');
     meta.className = 'meta';
-    meta.textContent = [p.category, p.date].filter(Boolean).join(' · ');
+    meta.textContent = [p.kind === 'note' ? '学习笔记' : '博客文章', p.category, ...md.tagList(p.tags).map(t=>'#'+t), p.date].filter(Boolean).join(' · ');
     const title = document.createElement('h2');
     title.className = 'preview-title';
     title.textContent = p.title.trim() || '文章标题';
@@ -61,7 +61,7 @@
     if (!stored) return;
     const value = JSON.parse(stored);
     if (!value || typeof value !== 'object' || typeof value.body !== 'string') throw new Error();
-    setForm(value);
+    setForm({kind:'article',tags:'',...value});
     slug = typeof value.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.slug) ? value.slug : '';
     status.textContent = '已恢复本机草稿';
   }
@@ -112,7 +112,7 @@
       if (raw.startsWith('---\n')) post = md.parseFile(raw);
       else {
         const heading = raw.match(/^# (.+)(?:\n+|$)/);
-        post = {title:heading?.[1] || name,category:'日常观察',date,summary:'',body:heading ? raw.slice(heading[0].length) : raw};
+        post = {title:heading?.[1] || name,category:'日常观察',kind:'article',tags:'',date,summary:'',body:heading ? raw.slice(heading[0].length) : raw};
       }
       if ((fields.title.value.trim() || fields.body.value.trim()) && !confirm('用导入的文章替换当前草稿？如需保留，请先导出当前草稿。')) return;
       slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) ? name : '';
@@ -123,7 +123,7 @@
   });
   document.querySelector('#new-draft').addEventListener('click',()=>{
     if ((fields.title.value.trim() || fields.body.value.trim()) && !confirm('开始新文章并替换本机草稿？如需保留，请先导出当前草稿。')) return;
-    setForm({title:'',category:'日常观察',date,summary:'',body:''});
+    setForm({title:'',kind:'article',tags:'',category:'日常观察',date,summary:'',body:''});
     slug=''; dirty=true; draw(); save(); fields.title.focus();
   });
 })();

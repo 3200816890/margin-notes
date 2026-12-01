@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 require('./build.cjs');
 const root = path.join(__dirname,'dist');
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png'};
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.pdf':'application/pdf','.xml':'application/rss+xml; charset=utf-8'};
 const port = Number(process.env.PORT || 4173);
 const server = http.createServer((req,res)=>{
   if (req.method !== 'GET' && req.method !== 'HEAD') {

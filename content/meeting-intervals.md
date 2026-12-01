@@ -2,6 +2,7 @@
 title: 两张日程表，怎样找出共同空档？
 date: 2026-11-26
 category: 项目手记
+tags: 算法, JavaScript
 summary: 把钟表上的时间换成分钟，用两个指针找出两份日程都空闲的区间。
 ---
 

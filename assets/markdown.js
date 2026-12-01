@@ -5,7 +5,9 @@
   else root.NotebookMarkdown = api;
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
-  const fields = ['title', 'date', 'category', 'summary'];
+  const required = ['title', 'date', 'category', 'summary'];
+  const fields = [...required, 'kind', 'tags'];
+  const tagList = value => [...new Set(String(value || '').split(/[,，、]/u).map(t=>t.trim()).filter(Boolean))];
   function escape(value) {
     return String(value).replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -74,22 +76,25 @@
   function parseFile(text) {
     const match = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').match(/^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$/);
     if (!match) throw new Error('文件开头需要一段由两行 --- 包围的文章资料。');
-    const meta = {};
+    const meta = {kind:'article', tags:''};
     for (const line of match[1].split('\n')) {
       const pair = line.match(/^(\w+):\s*(.*)$/);
       if (!pair || !fields.includes(pair[1])) continue;
       meta[pair[1]] = pair[2].startsWith('"') ? JSON.parse(pair[2]) : pair[2].trim();
     }
-    if (fields.some(k => typeof meta[k] !== 'string') || !meta.title.trim() || !meta.category.trim() || !validDate(meta.date)) {
+    if (required.some(k => typeof meta[k] !== 'string') || !meta.title.trim() || !meta.category.trim() || !validDate(meta.date)) {
       throw new Error('请检查文章标题、分类、日期和摘要。日期格式为 YYYY-MM-DD。');
     }
+    if (!['article','note'].includes(meta.kind) || typeof meta.tags !== 'string') throw new Error('请检查栏目和标签格式。');
+    meta.tags = tagList(meta.tags).join(', ');
     const body = match[2].trim();
     if (!body) throw new Error('文章正文为空。');
     return { ...meta, body };
   }
   function serialize(post) {
-    const metadata = fields.map(key => `${key}: ${JSON.stringify(String(post[key] || ''))}`).join('\n');
+    const values = {...post, kind:post.kind || 'article', tags:tagList(post.tags).join(', ')};
+    const metadata = fields.map(key => `${key}: ${JSON.stringify(String(values[key] || ''))}`).join('\n');
     return `---\n${metadata}\n---\n\n${post.body.trim()}\n`;
   }
-  return { escape, render, parseFile, serialize, validDate };
+  return { escape, render, parseFile, serialize, validDate, tagList };
 });

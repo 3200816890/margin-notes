@@ -2,6 +2,7 @@
 title: 用键盘走完一次站内搜索
 date: 2026-11-10
 category: 前端实验
+tags: 可访问性, JavaScript
 summary: 从唤起搜索框到关掉结果页，检查每一次按键之后，焦点究竟落在哪里。
 ---
 

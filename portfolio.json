@@ -1,0 +1,72 @@
+{
+  "name": "haer",
+  "siteName": "像素与词",
+  "github": "https://github.com/3200816890",
+  "site": "https://3200816890.github.io/margin-notes/",
+  "email": "",
+  "scholar": "",
+  "intro": "我在做 Web 程序设计课程项目，也对计算机视觉和多模态感兴趣。这里放着能打开的作品、读论文时留下的问题，以及从日常里记下的小事。",
+  "interests": [
+    "计算机视觉",
+    "多模态学习",
+    "Web 开发"
+  ],
+  "projects": [
+    {
+      "id": "meet-time-plus",
+      "title": "约个时间",
+      "subtitle": "小组空档匹配",
+      "type": "课程作品",
+      "topics": [
+        "JavaScript",
+        "区间运算",
+        "iCalendar"
+      ],
+      "problem": "小组成员各有一张课表。要找一段所有人都能参加的会议时间，逐格比对容易漏掉重叠和端点。",
+      "method": "先合并每个人的忙碌区间，再求共同空档。候选可以按最早时间或前后缓冲排序，成员通过 JSON 交换日程。",
+      "result": "演示样例中，两位成员最早能约在周一 12:00。导入第三位成员后，候选更新为 16:00。确定的会议可导出为 .ics。",
+      "source": "https://github.com/3200816890/meet-time-plus",
+      "demo": "https://3200816890.github.io/meet-time-plus/",
+      "art": "time"
+    },
+    {
+      "id": "margin-notes",
+      "title": "像素与词",
+      "subtitle": "个人博客与学习档案",
+      "type": "课程作品",
+      "topics": [
+        "HTML / CSS",
+        "Node.js",
+        "Markdown"
+      ],
+      "problem": "文章、学习笔记和项目源码散在不同地方。读者需要快速判断一篇文章写了什么，也能打开作品验证结果。",
+      "method": "用同一套 Markdown 解析生成阅读页、全文索引和 RSS。把作品的问题、方法和结果存入结构化资料，在主页、作品集和简历中复用。",
+      "result": "一处可以检索文章和论文笔记、运行图像分块示例并下载一页简历的静态站点。更新文章后由 GitHub Actions 自动发布。",
+      "source": "https://github.com/3200816890/margin-notes",
+      "demo": "https://3200816890.github.io/margin-notes/",
+      "art": "paper"
+    }
+  ],
+  "skills": [
+    {
+      "name": "网页开发",
+      "detail": "语义化 HTML、CSS Grid 与 Flexbox、响应式布局、原生 JavaScript 和键盘交互。"
+    },
+    {
+      "name": "数据与工具",
+      "detail": "时间区间计算，JSON 日程交换，Markdown 静态生成，Git 版本管理和 GitHub Pages 部署。"
+    }
+  ],
+  "readings": [
+    {
+      "title": "Vision Transformer",
+      "note": "从图像切块、线性投影和位置编码理解视觉序列。",
+      "url": "https://arxiv.org/abs/2010.11929"
+    },
+    {
+      "title": "CLIP",
+      "note": "整理图文编码器、批内匹配和零样本分类之间的关系。",
+      "url": "https://proceedings.mlr.press/v139/radford21a.html"
+    }
+  ]
+}

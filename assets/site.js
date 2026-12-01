@@ -3,7 +3,8 @@
   const $ = selector => document.querySelector(selector);
   const catalog = window.NotebookCatalog;
   const base = document.body.dataset.base || '';
-  const postURL = p => `${base}articles/${p.slug}.html`;
+  const postURL = p => base+(p.href || `articles/${p.slug}.html`);
+  const searchable = [...catalog,...(window.NotebookProjects || [])];
   function element(tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -22,29 +23,19 @@
     slider.addEventListener('input', update);
     update();
   }
-  const filters = [...document.querySelectorAll('[data-filter]')];
-  const cards = [...document.querySelectorAll('[data-category]')];
-  for (const button of filters) {
-    button.addEventListener('click', () => {
-      for (const item of filters) item.setAttribute('aria-pressed', String(item === button));
-      const category = button.dataset.filter;
-      for (const card of cards) card.hidden = Boolean(category && card.dataset.category !== category);
-      $('#filter-status').textContent = `显示 ${cards.filter(c=>!c.hidden).length} 篇${category || ''}文章`;
-    });
-  }
   const search = $('#search-dialog');
   const input = $('#search-input');
   const resultBox = $('#search-results');
   let opener;
   function renderResults() {
     const terms = input.value.trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
-    const matches = catalog.map(p => {
-      const txt = [p.title,p.category,p.summary,p.plain].join('\n').toLocaleLowerCase();
+    const matches = (terms.length ? searchable : catalog).map(p => {
+      const txt = [p.title,p.category,...p.tags,p.summary,p.plain].join('\n').toLocaleLowerCase();
       if (!terms.every(term=>txt.includes(term))) return null;
-      const score = terms.reduce((n,t)=>n+(p.title.toLowerCase().includes(t) ? 5 : 0)+(p.category.includes(t) ? 2 : 0),0);
+      const score = terms.reduce((n,t)=>n+(p.title.toLowerCase().includes(t) ? 5 : 0)+(p.category.toLowerCase().includes(t) || p.tags.some(tag=>tag.toLowerCase().includes(t)) ? 2 : 0),0);
       return { p, score };
     }).filter(Boolean).sort((a,b)=>b.score-a.score);
-    $('#search-count').textContent = terms.length ? (matches.length ? `找到 ${matches.length} 篇文章` : '没有找到文章，可以缩短关键词再试。') : '最近发布';
+    $('#search-count').textContent = terms.length ? (matches.length ? `找到 ${matches.length} 条结果` : '没有找到结果，可以缩短关键词再试。') : '最近发布';
     const fragment = document.createDocumentFragment();
     for (const {p} of matches) {
       const link = element('a','search-item');
